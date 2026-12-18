@@ -19,7 +19,7 @@ StarMapper is a portable sky-brightness meter built around a TSL2591 light senso
 | 830-point breadboard | Wiring | — |
 | Plywood base, 22 × 16 cm | Rigid mounting for field use | — |
 
-The ESP32-S3-DevKitC-1 was diagnosed via a multimeter to show it's 5 V pin produced no output. But SD card module adapter required 5 V. Hence, a MT3608 boost converter was chosen to convert the 3.3 V to 5 V and solve the issue.
+The ESP32-S3-DevKitC-1 was diagnosed via a multimeter to show its 5 V pin produced no output. But the SD card module adapter required 5 V. Hence, a MT3608 boost converter was chosen to convert the 3.3 V to 5 V and solve the issue.
 
 Powered over USB. A battery chain (18650 cell, TP4056 charger) will be added as next step so the device is portable. 
 
@@ -46,7 +46,7 @@ GPIO 19/20 are reserved for native USB, 26–37 for flash and PSRAM,
 and 0, 3, 45, 46 are strapping pins — none are available.
 
 ## Schematics
-`StarMapper.pdf` was built in KiCad 10 in which every connection is made with net labels. When the ERC test was ran, it reported 0 errors.
+`StarMapper.pdf` was built in KiCad 10 in which every connection is made with net labels. When the ERC test was run, it reported 0 errors.
 
 ## Optics
 The baffle restricts the sensor's field of view to a 20° cone, matching
@@ -68,6 +68,8 @@ Measured indoors under a fixed light source: the filter reduced the reading
 from 9.4 to 6.7 lux (-29%), and adding the baffle brought it to 0.4 lux,
 a further factor of 17. The equivalent measurement under a night sky has
 not been made yet.
+
+The STL file as a mesh for 3D Printing `StarMapper Optical Baffle cone - Armeen.stl` and the SCAD file as a parametric source `StarMapper Optical Baffle cone - Armeen.scad` are also available. 
 
 ## Firmware
 
