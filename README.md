@@ -1,10 +1,6 @@
-# StarMapper
-Portable sky-brightness meter for measuring light pollution — ESP32-S3, TSL2591, GPS logging to SD
+
 # StarMapper
 StarMapper is a portable sky-brightness meter built around a TSL2591 light sensor, a 650 nm IR-cut filter and a 3D-printed optical baffle. The baffle restricts the sensor's field of view to a 20° cone pointed at the zenith — the same approach commercial Sky Quality Meters use. Readings are tagged with position and UTC time from a GNSS receiver and written to an SD card as CSV. It was built to measure how bright the night sky has become over Gujranwala.
-
-## Hardware
-## Hardware
 
 ## Hardware
 
@@ -29,7 +25,7 @@ MT3608 boost converter) is the next stage.
 Powered over USB. A battery chain (18650 cell, TP4056 charger,
 MT3608 boost converter) is the next stage.
 
-## Pin map
+
 ## Pin map
 
 | Function | ESP32-S3 pin |
