@@ -19,7 +19,7 @@ StarMapper is a portable sky-brightness meter built around a TSL2591 light senso
 | 830-point breadboard | Wiring | — |
 | Plywood base, 22 × 16 cm | Rigid mounting for field use | — |
 
-The ESP32-S3-DevKitC-1 was diagnosed via a multimeter to show it's dead. But SD card module adapter required 5V. Hence, a MT3608 boost converter was chosen to convert the 3.3 V to 5 V and solve the issue.
+The ESP32-S3-DevKitC-1 was diagnosed via a multimeter to show it's 5 V pin produced no output. But SD card module adapter required 5V. Hence, a MT3608 boost converter was chosen to convert the 3.3 V to 5 V and solve the issue.
 
 Powered over USB. A battery chain (18650 cell, TP4056 charger) will be added as next step so the device is portable. 
 
