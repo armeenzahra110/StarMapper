@@ -1,2 +1,125 @@
 # StarMapper
 Portable sky-brightness meter for measuring light pollution — ESP32-S3, TSL2591, GPS logging to SD
+# StarMapper
+StarMapper is a portable sky-brightness meter built around a TSL2591 light sensor, a 650 nm IR-cut filter and a 3D-printed optical baffle. The baffle restricts the sensor's field of view to a 20° cone pointed at the zenith — the same approach commercial Sky Quality Meters use. Readings are tagged with position and UTC time from a GNSS receiver and written to an SD card as CSV. It was built to measure how bright the night sky has become over Gujranwala.
+
+## Hardware
+## Hardware
+
+## Hardware
+
+| Component | Role | Interface |
+|---|---|---|
+| ESP32-S3-DevKitC-1 N16R8 | Microcontroller — sampling, logging, display | USB |
+| TSL2591 | Light sensor; auto-ranges across four gain settings (1×, 25×, 428×, 9876×) at 300 ms integration | I2C `0x29` |
+| SH1106 OLED, 128×64 | Live readout of lux, active gain and satellite count | I2C `0x3C` |
+| INA219 | Supply voltage and current monitor, for power budgeting | I2C `0x40` |
+| GNSS receiver (GPS + BeiDou) | Latitude, longitude and UTC time for every reading | UART, 9600 baud, GPIO 18 |
+| microSD card adapter | CSV logging | SPI |
+| IR-cut filter, 650 nm, Ø10 × 1.1 mm | Blocks near-infrared the eye cannot see but the sensor can | optical |
+| 3D-printed baffle, black PETG | Restricts the field of view to a 20° cone at the zenith | optical |
+| 2 × momentary pushbutton | A: log a single reading. B: toggle logging every 5 s | GPIO 5, GPIO 14 |
+| RGB LED + 3 × 220 Ω | Status: booting, GPS fix, card write, fault | GPIO 15, 6, 7 |
+| 830-point breadboard | Wiring | — |
+| Plywood base, 22 × 16 cm | Rigid mounting for field use | — |
+
+Powered over USB. A battery chain (18650 cell, TP4056 charger,
+MT3608 boost converter) is the next stage.
+
+Powered over USB. A battery chain (18650 cell, TP4056 charger,
+MT3608 boost converter) is the next stage.
+
+## Pin map
+## Pin map
+
+| Function | ESP32-S3 pin |
+|---|---|
+| I2C SDA | GPIO 8 |
+| I2C SCL | GPIO 9 |
+| SD card CS | GPIO 10 |
+| SD card SCK | GPIO 12 |
+| SD card MOSI | GPIO 4 |
+| SD card MISO | GPIO 13 |
+| GPS TX in | GPIO 18 |
+| Button A | GPIO 5 |
+| Button B | GPIO 14 |
+| LED red | GPIO 15 |
+| LED green | GPIO 6 |
+| LED blue | GPIO 7 |
+
+Buttons use the ESP32's internal pull-ups and switch to ground.
+GPIO 19/20 are reserved for native USB, 26–37 for flash and PSRAM,
+and 0, 3, 45, 46 are strapping pins — none are available.
+
+## Optics
+The baffle restricts the sensor's field of view to a 20° cone, matching
+the Unihedron SQM-L. A narrow field matters because it excludes glow from
+the horizon and from nearby streetlights, so the reading describes the
+zenith sky alone.
+
+The geometry follows from that angle. A 20° full field is a 10° half-angle,
+so the baffle length must be 2.84 times the bore diameter. Three internal
+knife-edge rings sit on the line from the sensor to the top rim, catching
+light that would otherwise reflect down the walls.
+
+Without the IR-cut filter the TSL2591 counts near-infrared that the eye
+cannot see. The sensor has two channels, so infrared can be subtracted
+mathematically — but the filter removes it optically, before the
+measurement is taken, which is cleaner than correcting afterwards.
+
+Measured indoors under a fixed light source: the filter reduced the reading
+from 9.4 to 6.7 lux (-29%), and adding the baffle brought it to 0.4 lux,
+a further factor of 17. The equivalent measurement under a night sky has
+not been made yet.
+
+## Firmware
+
+Arduino IDE, board set to **ESP32S3 Dev Module**. Serial Monitor at 115200.
+
+| Sketch | Purpose |
+|---|---|
+| `starmapper_component_test.ino` | Main firmware. Tests all seven subsystems on boot and prints a pass/fail table, then runs the measurement loop with auto-ranging and SD logging. |
+| `starmapper_gps_verdict.ino` | Diagnostic. Counts satellites in view and their signal strength, so antenna problems can be separated from a slow cold start. |
+| `starmapper_gps_raw.ino` | Diagnostic. Dumps raw NMEA sentences for inspecting what the receiver actually reports. |
+| `starmapper_sd_dump.ino` | Utility. Prints the whole CSV to the serial monitor, read-only, so data can be retrieved without removing the card. |
+
+### Libraries
+
+- Adafruit TSL2591
+- Adafruit INA219
+- Adafruit SH110X  (SH1106 — **not** SSD1306; see Status)
+- Adafruit GFX
+- Adafruit BusIO
+- SdFat (Bill Greiman)
+- TinyGPS++
+
+`Wire` and `SPI` are built in.
+
+## Data format
+
+One CSV row per reading, written to `starmapper.csv`.
+
+```
+date,time_utc,lat,lon,lux,raw_full,gain,volts,milliamps,trigger
+```
+
+| Column | Meaning |
+|---|---|
+| `date` | YYYY-MM-DD from GPS. Empty when there is no fix. |
+| `time_utc` | HH:MM:SS UTC from GPS. Empty when there is no fix. |
+| `lat`, `lon` | Decimal degrees. Empty when there is no fix. |
+| `lux` | Illuminance computed from both sensor channels. |
+| `raw_full` | Raw full-spectrum count, 0–65535. |
+| `gain` | Active gain: `1x`, `25x`, `428x` or `9876x`. |
+| `volts` | Bus voltage from the INA219. |
+| `milliamps` | Current from the INA219. |
+| `trigger` | `manual` (button A), `auto` (button B), or a `# self test` marker written at every boot. |
+
+Keeping `raw_full` and `gain` alongside `lux` means readings taken at
+different gains can be checked against each other — dividing the raw
+count by the gain should track the lux across the whole range.
+
+Saturated readings are detected and discarded rather than logged, so a
+row never contains a false value.
+## Status
+what works, what doesn't yet (the GPS), what's next
