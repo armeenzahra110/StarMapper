@@ -122,4 +122,36 @@ count by the gain should track the lux across the whole range.
 Saturated readings are detected and discarded rather than logged, so a
 row never contains a false value.
 ## Status
-what works, what doesn't yet (the GPS), what's next
+
+### Working
+
+- All seven subsystems pass the boot self-test: display, light sensor,
+  current sensor, GPS data, SD card, both buttons, status LED.
+- Auto-ranging validated across roughly a 1000× change in light, with
+  `raw_full / gain` tracking `lux` correctly across gain transitions.
+- Optics measured: IR-cut filter −29%, baffle a further factor of 17.
+- Logging to SD confirmed outdoors: 0.023–0.028 lux measured on a
+  terrace in Gujranwala, repeatable across three independent runs
+  to within 5%.
+- Mounted on a rigid base for field use.
+
+### Not working yet
+
+- **No GPS fix.** The receiver, wiring and baud rate are all confirmed
+  good — clean NMEA sentences, correct checksums. Satellites are visible
+  but weak: 3 in view at 27 dB-Hz after 20 minutes under open sky, where
+  35–45 dB-Hz is normal. Diagnosed as a marginal on-board patch antenna.
+  An external active antenna (28 dB gain, SMA) is on order. Until then,
+  the date, time, latitude and longitude columns stay empty.
+- **No calibration.** Readings are relative, not traceable to a
+  reference instrument, so they can be compared with each other but
+  not quoted as absolute sky brightness.
+- **Not yet battery powered.** Runs from USB.
+
+### Next
+
+1. Fit the external GPS antenna and confirm a fix
+2. Battery chain — 18650, TP4056 charger, MT3608 boost converter
+3. Measure a transect from central Gujranwala out to darker rural roads
+4. Calibrate against a reference meter
+5. Weatherproof housing, including the dew problem at the aperture
