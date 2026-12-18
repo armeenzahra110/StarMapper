@@ -155,3 +155,17 @@ row never contains a false value.
 3. Measure a transect from central Gujranwala out to darker rural roads
 4. Calibrate against a reference meter
 5. Weatherproof housing, including the dew problem at the aperture
+
+
+## Problems found during the build
+
+Every fault below was diagnosed with a multimeter and the serial monitor,
+not by swapping parts.
+
+| Symptom | Cause | How it was found |
+|---|---|---|
+| A button never registered a press | Its signal wire and the button's own leg were pushed into the breadboard one column apart. A breadboard only connects holes in the *same* numbered column, so the two were never joined — the wires looked adjacent but were electrically separate. | Continuity test between the ESP32 pin and the button leg: silence. Moving the wire into the button's own column fixed it immediately. |
+| RGB LED would not light | The resistor's lower leg sat in an empty breadboard row — the whole lower half of the board was unwired. | The LED and resistor were tested off the board on two jumper wires. They lit immediately, proving the parts were fine and the breadboard holes were wrong. |
+| Two wires "in the same column" were not connected | A breadboard's centre channel splits every numbered column into two separate halves, `a–e` and `f–j`. Wires on opposite sides of the channel share a number but share no connection. Made harder to spot because the column numbers on this board run in opposite directions along its two edges. | Continuity test: the multimeter stayed silent between two wires that looked, by their numbers, like they were in the same column. |
+| First baffle unusable | Printed in white. White is close to a perfect diffuse reflector — the worst possible interior for a baffle, since it returns stray light to the sensor. | Reprinted in black PETG. |
+| GPS reported 0 satellites indefinitely | Two separate issues. The on-screen count reads satellites *used in a fix*, which stays at zero until a fix exists — so it could never show progress during acquisition. The real fault is a weak on-board antenna. | A diagnostic sketch reading satellites *in view* and their signal strength gave an answer in 21 seconds that 20 minutes of waiting could not. |
