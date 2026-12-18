@@ -19,11 +19,9 @@ StarMapper is a portable sky-brightness meter built around a TSL2591 light senso
 | 830-point breadboard | Wiring | — |
 | Plywood base, 22 × 16 cm | Rigid mounting for field use | — |
 
-Powered over USB. A battery chain (18650 cell, TP4056 charger,
-MT3608 boost converter) is the next stage.
+The ESP32-S3-DevKitC-1 was diagnosed via a multimeter to show it's dead. But SD card module adapter required 5V. Hence, a MT3608 boost converter was chosen to convert the 3.3 V to 5 V and solve the issue.
 
-Powered over USB. A battery chain (18650 cell, TP4056 charger,
-MT3608 boost converter) is the next stage.
+Powered over USB. A battery chain (18650 cell, TP4056 charger) will be added as next step so the device is portable. 
 
 
 ## Pin map
@@ -46,6 +44,9 @@ MT3608 boost converter) is the next stage.
 Buttons use the ESP32's internal pull-ups and switch to ground.
 GPIO 19/20 are reserved for native USB, 26–37 for flash and PSRAM,
 and 0, 3, 45, 46 are strapping pins — none are available.
+
+## Schematics
+|`StarMapper.pdf`| was built in KiCad 10 in which every connection is made with net labels. When the ERC test was ran, it reported 0 errors.
 
 ## Optics
 The baffle restricts the sensor's field of view to a 20° cone, matching
@@ -74,10 +75,10 @@ Arduino IDE, board set to **ESP32S3 Dev Module**. Serial Monitor at 115200.
 
 | Sketch | Purpose |
 |---|---|
-| `starmapper_component_test.ino` | Main firmware. Tests all seven subsystems on boot and prints a pass/fail table, then runs the measurement loop with auto-ranging and SD logging. |
-| `starmapper_gps_verdict.ino` | Diagnostic. Counts satellites in view and their signal strength, so antenna problems can be separated from a slow cold start. |
-| `starmapper_gps_raw.ino` | Diagnostic. Dumps raw NMEA sentences for inspecting what the receiver actually reports. |
-| `starmapper_sd_dump.ino` | Utility. Prints the whole CSV to the serial monitor, read-only, so data can be retrieved without removing the card. |
+| `StarMapperComponentTest.ino` | Main firmware. Tests all seven subsystems on boot and prints a pass/fail table, then runs the measurement loop with auto-ranging and SD logging. |
+| `StarMapperGPSVerdict.ino` | Diagnostic. Counts satellites in view and their signal strength, so antenna problems can be separated from a slow cold start. |
+| `StarMapperGPSRaw.ino` | Diagnostic. Dumps raw NMEA sentences for inspecting what the receiver actually reports. |
+| `StarMapperSDDump.ino` | Utility. Prints the whole CSV to the serial monitor, read-only, so data can be retrieved without removing the card. |
 
 ### Libraries
 
@@ -117,6 +118,7 @@ count by the gain should track the lux across the whole range.
 
 Saturated readings are detected and discarded rather than logged, so a
 row never contains a false value.
+
 ## Status
 
 ### Working
@@ -147,7 +149,7 @@ row never contains a false value.
 ### Next
 
 1. Fit the external GPS antenna and confirm a fix
-2. Battery chain — 18650, TP4056 charger, MT3608 boost converter
+2. Battery chain — 18650, TP4056 charger
 3. Measure a transect from central Gujranwala out to darker rural roads
 4. Calibrate against a reference meter
 5. Weatherproof housing, including the dew problem at the aperture
