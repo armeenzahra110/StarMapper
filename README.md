@@ -86,7 +86,7 @@ Arduino IDE, board set to **ESP32S3 Dev Module**. Serial Monitor at 115200.
 
 - Adafruit TSL2591
 - Adafruit INA219
-- Adafruit SH110X  (SH1106 — **not** SSD1306; see Status)
+- Adafruit SH110X  (SH1106 — **not** SSD1306)
 - Adafruit GFX
 - Adafruit BusIO
 - SdFat (Bill Greiman)
