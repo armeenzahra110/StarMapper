@@ -118,8 +118,10 @@ Keeping `raw_full` and `gain` alongside `lux` means readings taken at
 different gains can be checked against each other — dividing the raw
 count by the gain should track the lux across the whole range.
 
-Saturated readings are detected and discarded rather than logged, so a
-row never contains a false value.
+When the sensor saturates the firmware writes `lux = -1` with
+`raw_full = 65535`, so the row is visibly flagged rather than carrying a
+plausible-looking wrong number. One such row is present in the log and
+is excluded from analysis.
 
 ## Status
 
@@ -129,32 +131,37 @@ row never contains a false value.
   current sensor, GPS data, SD card, both buttons, status LED.
 - Auto-ranging validated across roughly a 1000× change in light, with
   `raw_full / gain` tracking `lux` correctly across gain transitions.
-- Optics measured: IR-cut filter −29%, baffle a further factor of 17.
-- Logging to SD confirmed outdoors: 0.023–0.028 lux measured on a
-  terrace in Gujranwala, repeatable across three independent runs
-  to within 5%.
+- Optics measured twice. On the bench: IR-cut filter −29%, baffle a
+  further factor of 17. Repeated 21 December in a different room:
+  17.54 lux bare against 0.618 lux with the cone, a factor of 28.4,
+  with the gain stepping 428× to 9876× and raw counts mid-range at both.
+- **GPS fix confirmed.** External active antenna fitted 21 December:
+  antenna status went OPEN to OK, 2 satellites at 27 dB-Hz to 10 at 43,
+  and a full fix at 19:44 — 19 satellites, HDOP 0.7. Position and UTC
+  are stamped on every row since.
+- Logging to SD confirmed outdoors: 0.023–0.028 lux on a terrace in
+  Gujranwala, repeatable across three independent runs to within 5%.
+- First field transect, 23 December: two sites 112 m apart differing by
+  32%, with 1.4% scatter at each.
 - Mounted on a rigid base for field use.
 
 ### Not working yet
 
-- **No GPS fix.** The receiver, wiring and baud rate are all confirmed
-  good — clean NMEA sentences, correct checksums. Satellites are visible
-  but weak: 3 in view at 27 dB-Hz after 20 minutes under open sky, where
-  35–45 dB-Hz is normal. Diagnosed as a marginal on-board patch antenna.
-  An external active antenna (28 dB gain, SMA) is on order. Until then,
-  the date, time, latitude and longitude columns stay empty.
 - **No calibration.** Readings are relative, not traceable to a
   reference instrument, so they can be compared with each other but
   not quoted as absolute sky brightness.
 - **Not yet battery powered.** Runs from USB.
+- **Conditions are not logged per row.** Optical configuration and sky
+  conditions were written down by hand rather than recorded in the file.
 
 ### Next
 
-1. Fit the external GPS antenna and confirm a fix
-2. Battery chain — 18650, TP4056 charger
-3. Measure a transect from central Gujranwala out to darker rural roads
-4. Calibrate against a reference meter
-5. Weatherproof housing, including the dew problem at the aperture
+1. Battery chain — 18650, TP4056 charger
+2. Add a configuration column to the log
+3. Repeat the transect on a moonless night with more sites
+4. Extend it out to darker rural roads
+5. Calibrate against a reference meter
+6. Weatherproof housing, including the dew problem at the aperture
 
 
 ## Problems found during the build
