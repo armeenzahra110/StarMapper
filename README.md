@@ -169,3 +169,20 @@ not by swapping parts.
 | Two wires "in the same column" were not connected | A breadboard's centre channel splits every numbered column into two separate halves, `a–e` and `f–j`. Wires on opposite sides of the channel share a number but share no connection. Made harder to spot because the column numbers on this board run in opposite directions along its two edges. | Continuity test: the multimeter stayed silent between two wires that looked, by their numbers, like they were in the same column. |
 | First baffle unusable | Printed in white. White is close to a perfect diffuse reflector — the worst possible interior for a baffle, since it returns stray light to the sensor. | Reprinted in black PETG. |
 | GPS reported 0 satellites indefinitely | Two separate issues. The on-screen count reads satellites *used in a fix*, which stays at zero until a fix exists — so it could never show progress during acquisition. The real fault is a weak on-board antenna. | A diagnostic sketch reading satellites *in view* and their signal strength gave an answer in 21 seconds that 20 minutes of waiting could not. |
+
+
+## Data
+
+`starmapper_public.csv` — the device's working log during development,
+not a results dataset. It holds every reading taken while building and
+testing, at different stages and in different optical configurations.
+Rows before 21 December have empty position columns: the GPS was not yet
+working. `# self test` lines mark each power-on. One row has `lux = -1`
+and `raw_full = 65535` — the sensor saturated and the firmware wrote its
+error value. The configuration was not recorded per row, so individual
+early readings cannot be interpreted on their own.
+
+`transect_2026-12-23.csv` — the measurement. Two sites 112 m apart, four
+minutes apart on 23 December, baffle fitted, under a near-full moon at
+roughly 40° elevation. Site 1 mean 0.6345 lux (n=7), site 2 mean 0.8368
+lux (n=10), scatter 1.4% at each.
