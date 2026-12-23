@@ -192,3 +192,7 @@ early readings cannot be interpreted on their own.
 minutes apart on 23 December, baffle fitted, under a near-full moon at
 roughly 40° elevation. Site 1 mean 0.6345 lux (n=7), site 2 mean 0.8368
 lux (n=10), scatter 1.4% at each.
+
+Coordinates in both files are offset by a fixed amount to protect the
+author's location. Relative positions and all distances between sites
+are unchanged.
