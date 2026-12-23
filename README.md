@@ -66,8 +66,7 @@ measurement is taken, which is cleaner than correcting afterwards.
 
 Measured indoors under a fixed light source: the filter reduced the reading
 from 9.4 to 6.7 lux (-29%), and adding the baffle brought it to 0.4 lux,
-a further factor of 17. The equivalent measurement under a night sky has
-not been made yet.
+a further factor of 17.
 
 The STL file as a mesh for 3D Printing `StarMapper Optical Baffle cone - Armeen.stl` and the SCAD file as a parametric source `StarMapper Optical Baffle cone - Armeen.scad` are also available. 
 
