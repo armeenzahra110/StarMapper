@@ -79,7 +79,7 @@ Arduino IDE, board set to **ESP32S3 Dev Module**. Serial Monitor at 115200.
 | `StarMapperComponentTest.ino` | Main firmware. Tests all seven subsystems on boot and prints a pass/fail table, then runs the measurement loop with auto-ranging and SD logging. |
 | `StarMapperGPSVerdict.ino` | Diagnostic. Counts satellites in view and their signal strength, so antenna problems can be separated from a slow cold start. |
 | `StarMapperGPSRaw.ino` | Diagnostic. Dumps raw NMEA sentences for inspecting what the receiver actually reports. |
-| `StarMapperSDDump.ino` | Utility. Prints the whole CSV to the serial monitor, read-only, so data can be retrieved without removing the card. |
+| `StarMapperSDDump.ino` | Utility. Prints the whole CSV to the serial monitor, read-only, so data can be retrieved without removing the card. It was used before I had a card reader. |
 
 ### Libraries
 
@@ -132,7 +132,7 @@ is excluded from analysis.
   `raw_full / gain` tracking `lux` correctly across gain transitions.
 - Optics measured twice. On the bench: IR-cut filter −29%, baffle a
   further factor of 17. Repeated 21 December in a different room:
-  17.54 lux bare against 0.618 lux with the cone and IR-cut filter, a factor of 28.4,
+  17.54 lux with a bare sensor against 0.618 lux with the cone and IR-cut filter on top of the sensor, a factor of 28.4,
   with the gain stepping 428× to 9876× and raw counts mid-range at both.
 - **GPS fix confirmed.** External active antenna fitted 21 December:
   antenna status went OPEN to OK, 2 satellites at 27 dB-Hz to 10 at 43,
@@ -167,12 +167,13 @@ is excluded from analysis.
 
 | Symptom | Cause | How it was found |
 |---|---|---|
-| A button never registered a press | The tactile switch was rotated 90°. Its four legs are two permanently-connected pairs; in that orientation both wires sat on the same pair, so they were already joined and pressing changed nothing. | A multimeter showed continuity whether or not the button was pressed — which looked like a *working* switch, and was why it took so long. Rotating it 90° put the wires across the two pairs and it worked. |
-| RGB LED would not light | A single resistor on the common leg. Red conducts from about 2 V while green and blue need nearer 3 V, so the red channel took most of the current and the other two stayed dark. | The LED was lifted off the board and lit on bare jumper wires with one resistor, which proved the part was fine. Each colour needs its own resistor — three 220 Ω fixed it. |
+| A button never registered a press | The tactile switch was rotated 90°. Its four legs are two permanently-connected pairs*; in that orientation both wires sat on the same pair, so they were already joined and pressing changed nothing. | A multimeter showed continuity whether or not the button was pressed — which looked like a *working* switch, and was why it took so long. Rotating it 90° put the wires across the two pairs and it worked. |
+| RGB LED would not light | A single resistor on the common leg. Red conducts from about 2 V while green and blue need nearer 3 V*, so the red channel took most of the current and the other two stayed dark. | The LED was lifted off the board and lit on bare jumper wires with one resistor, which proved the part was fine. Each colour needs its own resistor — three 220 Ω fixed it. |
 | Two wires "in the same column" were not connected | A breadboard's centre channel splits every numbered column into two separate halves, `a–e` and `f–j`. Wires on opposite sides of the channel share a number but share no connection. Made harder to spot because the column numbers on this board run in opposite directions along its two edges. | Continuity test: the multimeter stayed silent between two wires that looked, by their numbers, like they were in the same column. |
 | First baffle unusable | Printed in white. White is close to a perfect diffuse reflector — the worst possible interior for a baffle, since it returns stray light to the sensor. | Reprinted in black PETG. |
 | GPS reported 0 satellites indefinitely | Two separate issues. The on-screen count reads satellites *used in a fix*, which stays at zero until a fix exists, so it could never show progress. The real fault was a weak on-board patch antenna. | A diagnostic sketch reading satellites *in view* answered in 20 seconds what 441 seconds of waiting could not: 2 satellites at 27 dB-Hz, antenna status OPEN. An external active antenna changed it to 10 at 43 dB-Hz and status OK, with a full fix 8 minutes later — 19 satellites, HDOP 0.7. |
 
+*I fixed the problems myself. The explanation of why they happened, the paired legs and forward voltages, was later worked out with AI. 
 
 ## Data
 
@@ -188,7 +189,7 @@ early readings cannot be interpreted on their own.
 `transect_2026-12-23.csv` — the measurement. Two sites 112 m apart, four
 minutes apart on 23 December, baffle fitted, under a near-full moon at
 roughly 40° elevation. Site 1 mean 0.6345 lux (n=7), site 2 mean 0.8368
-lux (n=10), scatter 1.4% at each.
+lux (n=10), spread 1.4% at each.
 
 Coordinates in both files are offset by a fixed amount to protect the
 author's location. Relative positions and all distances between sites
@@ -197,4 +198,4 @@ are unchanged.
 
 ## Use of AI
 
-I used Claude while documenting this project. The device, the build, every measurement and every fault diagnosis are mine. I used it to tidy the wording of parts of this README, to check my reasoning on two faults after I had already fixed them, and to help lay out the charts. Where it explained why something failed — the switch's paired legs, the LED's forward voltage — I have said so in the relevant row.
+I used Claude for the documentation. I used its help to tidy the wording of parts of the README. The firmware was also written using Claude's assistance. I tested and adapted the code plus debugged it on the hardware. The build of the device, all measurements, schematics, charts, clips and all fault diagnosis is mine. I detected the faults and afterwards used AI for explanation regarding why the errors occurred, as I mentioned above. 
