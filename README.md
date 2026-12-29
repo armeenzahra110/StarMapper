@@ -132,7 +132,7 @@ is excluded from analysis.
   `raw_full / gain` tracking `lux` correctly across gain transitions.
 - Optics measured twice. On the bench: IR-cut filter −29%, baffle a
   further factor of 17. Repeated 21 December in a different room:
-  17.54 lux bare against 0.618 lux with the cone, a factor of 28.4,
+  17.54 lux bare against 0.618 lux with the cone and IR-cut filter, a factor of 28.4,
   with the gain stepping 428× to 9876× and raw counts mid-range at both.
 - **GPS fix confirmed.** External active antenna fitted 21 December:
   antenna status went OPEN to OK, 2 satellites at 27 dB-Hz to 10 at 43,
@@ -141,7 +141,7 @@ is excluded from analysis.
 - Logging to SD confirmed outdoors: 0.023–0.028 lux on a terrace in
   Gujranwala, repeatable across three independent runs to within 5%.
 - First field transect, 23 December: two sites 112 m apart differing by
-  32%, with 1.4% scatter at each.
+  32%, with 1.4% spread at each.
 - Mounted on a rigid base for field use.
 
 ### Not working yet
@@ -164,9 +164,6 @@ is excluded from analysis.
 
 
 ## Problems found during the build
-
-Every fault below was diagnosed with a multimeter and the serial monitor,
-not by swapping parts.
 
 | Symptom | Cause | How it was found |
 |---|---|---|
@@ -196,3 +193,8 @@ lux (n=10), scatter 1.4% at each.
 Coordinates in both files are offset by a fixed amount to protect the
 author's location. Relative positions and all distances between sites
 are unchanged.
+
+
+## Use of AI
+
+I used Claude while documenting this project. The device, the build, every measurement and every fault diagnosis are mine. I used it to tidy the wording of parts of this README, to check my reasoning on two faults after I had already fixed them, and to help lay out the charts. Where it explained why something failed — the switch's paired legs, the LED's forward voltage — I have said so in the relevant row.
