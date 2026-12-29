@@ -136,7 +136,7 @@ is excluded from analysis.
   with the gain stepping 428× to 9876× and raw counts mid-range at both.
 - **GPS fix confirmed.** External active antenna fitted 21 December:
   antenna status went OPEN to OK, 2 satellites at 27 dB-Hz to 10 at 43,
-  and a full fix at 19:44 — 19 satellites, HDOP 0.7. Position and UTC
+  and a full fix at 19:44 (UTC+5) — 19 satellites, HDOP 0.7. Position and UTC
   are stamped on every row since.
 - Logging to SD confirmed outdoors: 0.023–0.028 lux on a terrace in
   Gujranwala, repeatable across three independent runs to within 5%.
@@ -198,4 +198,4 @@ are unchanged.
 
 ## Use of AI
 
-I used Claude for the documentation. I used its help to tidy the wording of parts of the README. The firmware was also written using Claude's assistance. I tested and adapted the code plus debugged it on the hardware. The build of the device, all measurements, schematics, charts, clips and all fault diagnosis is mine. I detected the faults and afterwards used AI for explanation regarding why the errors occurred, as I mentioned above. 
+I used Claude for the documentation. I used its help to tidy the wording of parts of the README. The firmware was also written using Claude's assistance. I tested and adapted the code and debugged it on the hardware. The build of the device, all measurements, schematics, charts, clips and all fault diagnosis are mine. I detected the faults and afterwards used AI for explanation regarding why the errors occurred, as I mentioned above. 
